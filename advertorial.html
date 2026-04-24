@@ -159,6 +159,117 @@
   .img-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
   @media(max-width:560px){.img-grid{grid-template-columns:1fr}}
 
+  /* ================= STICKY MOBILE CTA ================= */
+  .sticky-mobile-cta{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:9997;
+    background:rgba(255,255,255,.98);border-top:1px solid var(--cinza-200);
+    padding:10px 14px calc(env(safe-area-inset-bottom) + 10px) 14px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.08);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  }
+  .sticky-mobile-cta a{
+    display:block;background:var(--laranja);color:#fff !important;
+    font-size:15px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+    text-decoration:none !important;text-align:center;
+    padding:14px 12px;border-radius:10px;
+    box-shadow:0 4px 14px rgba(249,115,22,.45);
+    animation:stickyPulse 1.6s infinite ease-in-out;
+  }
+  @keyframes stickyPulse{
+    0%,100%{box-shadow:0 4px 14px rgba(249,115,22,.45)}
+    50%{box-shadow:0 4px 22px rgba(249,115,22,.75)}
+  }
+  .sticky-mobile-cta .tiny{
+    font-size:11px;color:var(--cinza-500);text-align:center;
+    margin-top:4px;letter-spacing:.2px;
+  }
+  @media(max-width:760px){
+    .sticky-mobile-cta{display:block}
+    body{padding-bottom:96px}
+  }
+
+  /* ================= MINI QUIZ INLINE ================= */
+  .mini-quiz{
+    margin:44px -20px;padding:32px 28px;
+    background:linear-gradient(135deg,#FFF7ED 0%,#FEF3C7 100%);
+    border:2px solid var(--laranja);border-radius:8px;
+    box-shadow:0 12px 30px rgba(249,115,22,.15);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  }
+  .mq-head{text-align:center;margin-bottom:22px}
+  .mq-badge{
+    display:inline-block;background:var(--laranja);color:#fff;
+    padding:6px 14px;border-radius:30px;font-size:11px;font-weight:800;
+    letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px;
+    box-shadow:0 4px 10px rgba(249,115,22,.3);
+  }
+  .mq-head h3{
+    font-family:Georgia,serif;font-size:28px;line-height:1.2;
+    color:#0A0F1C;font-weight:800;margin-bottom:8px;letter-spacing:-.01em;
+  }
+  .mq-sub{color:#78350F;font-size:14px;line-height:1.5;max-width:500px;margin:0 auto}
+  .mq-sub b{color:#0A0F1C}
+
+  .mq-questions{display:grid;gap:20px;margin-top:4px}
+  .mq-q{background:#fff;border-radius:8px;padding:18px 20px;border:1px solid #FED7AA}
+  .mq-label{
+    font-size:13px;color:var(--cinza-900);font-weight:700;display:block;margin-bottom:10px;
+  }
+  .mq-label .mq-num{
+    color:var(--laranja);font-size:11px;font-weight:800;letter-spacing:.1em;
+    margin-right:8px;display:inline-block;
+  }
+  .mq-list{display:grid;gap:7px}
+  @media(min-width:520px){.mq-list.cols-2{grid-template-columns:1fr 1fr}}
+  .mq-item{
+    display:flex;align-items:center;gap:10px;background:#fff;
+    border:1.5px solid var(--cinza-200);border-radius:8px;padding:11px 14px;
+    cursor:pointer;font-size:13.5px;color:var(--cinza-700);
+    transition:all .15s ease;line-height:1.35;
+  }
+  .mq-item:hover{border-color:var(--laranja);background:#FFF7ED}
+  .mq-item input{
+    appearance:none;-webkit-appearance:none;
+    width:18px;height:18px;border-radius:50%;border:2px solid var(--cinza-200);
+    cursor:pointer;margin:0;flex-shrink:0;position:relative;
+    transition:all .15s;
+  }
+  .mq-item input:checked{border-color:var(--verde);background:var(--verde)}
+  .mq-item input:checked::after{
+    content:"";position:absolute;inset:3px;border-radius:50%;background:#fff;
+  }
+  .mq-item.checked{
+    border-color:var(--verde);background:#ECFDF5;font-weight:600;color:#0A0F1C;
+  }
+
+  .mq-counter{
+    text-align:center;font-size:14px;font-weight:700;color:var(--cinza-700);
+    margin:22px 0 12px;
+  }
+  .mq-counter b{color:var(--verde)}
+  .mq-progress{
+    width:100%;height:6px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden;
+    margin-bottom:20px;
+  }
+  .mq-progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--laranja),var(--verde));
+    border-radius:999px;transition:width .3s ease;width:0%;
+  }
+  .mq-cta{
+    display:block;width:100%;background:var(--laranja);color:#fff !important;
+    font-size:16px;font-weight:800;letter-spacing:.3px;
+    padding:16px;border:none;border-radius:10px;cursor:pointer;
+    text-decoration:none !important;text-align:center;
+    box-shadow:0 8px 22px rgba(249,115,22,.35);
+    transition:all .15s;font-family:inherit;
+  }
+  .mq-cta:hover{background:var(--laranja-escuro);transform:translateY(-2px)}
+  .mq-cta:disabled{background:var(--cinza-200);color:var(--cinza-500) !important;cursor:not-allowed;box-shadow:none;transform:none}
+  .mq-fine{
+    text-align:center;font-size:11.5px;color:var(--cinza-500);margin-top:10px;
+  }
+
   /* Bloco de financiamento — cards das fontes */
   .fund-block{
     margin:36px -20px;padding:32px 28px 28px;
@@ -616,6 +727,77 @@
     <div class="cta-fine">⚡ Retorno em até 24h úteis · 🔒 Dados protegidos pela LGPD</div>
   </div>
 
+  <!-- MINI QUIZ INLINE -->
+  <div class="mini-quiz" id="mq">
+    <div class="mq-head">
+      <div class="mq-badge">⚡ Diagnóstico express</div>
+      <h3>Seu município está preparado para 2026?</h3>
+      <p class="mq-sub">Responda 5 perguntas rápidas e receba, em até 24h, um <b>plano personalizado</b> com as fontes de financiamento ideais para a sua rede. <b>Leva 90 segundos. É gratuito.</b></p>
+    </div>
+
+    <div class="mq-progress"><div class="mq-progress-fill" id="mq-fill"></div></div>
+
+    <div class="mq-questions">
+      <div class="mq-q">
+        <div class="mq-label"><span class="mq-num">01</span>Qual é o seu papel na gestão da educação pública?</div>
+        <div class="mq-list">
+          <label class="mq-item"><input type="radio" name="cargo" value="Secretário(a) Municipal / Estadual de Educação"><span>Secretário(a) de Educação</span></label>
+          <label class="mq-item"><input type="radio" name="cargo" value="Equipe técnica da secretaria (diretor pedagógico, coordenador)"><span>Equipe técnica da secretaria</span></label>
+          <label class="mq-item"><input type="radio" name="cargo" value="Prefeito(a), vereador(a) ou assessoria política"><span>Prefeito(a) / Vereador(a) / Assessoria</span></label>
+          <label class="mq-item"><input type="radio" name="cargo" value="Diretor(a) ou coordenador(a) de escola pública"><span>Diretor(a) de escola pública</span></label>
+          <label class="mq-item"><input type="radio" name="cargo" value="Outro (empresa parceira, consultoria, terceiro setor)"><span>Outro</span></label>
+        </div>
+      </div>
+
+      <div class="mq-q">
+        <div class="mq-label"><span class="mq-num">02</span>Quantos alunos a rede tem hoje?</div>
+        <div class="mq-list cols-2">
+          <label class="mq-item"><input type="radio" name="alunos" value="Até 2.000 alunos"><span>Até 2.000 alunos</span></label>
+          <label class="mq-item"><input type="radio" name="alunos" value="De 2.001 a 10.000 alunos"><span>2.001 a 10.000</span></label>
+          <label class="mq-item"><input type="radio" name="alunos" value="De 10.001 a 30.000 alunos"><span>10.001 a 30.000</span></label>
+          <label class="mq-item"><input type="radio" name="alunos" value="Mais de 30.000 alunos"><span>Mais de 30.000</span></label>
+          <label class="mq-item"><input type="radio" name="alunos" value="Ainda não sei / preciso confirmar"><span>Ainda não sei</span></label>
+        </div>
+      </div>
+
+      <div class="mq-q">
+        <div class="mq-label"><span class="mq-num">03</span>O município já está implementando a BNCC Computação?</div>
+        <div class="mq-list">
+          <label class="mq-item"><input type="radio" name="bncc" value="Não, ainda não começamos"><span>Não, ainda não começamos</span></label>
+          <label class="mq-item"><input type="radio" name="bncc" value="Estamos planejando para 2026"><span>Estamos planejando para 2026</span></label>
+          <label class="mq-item"><input type="radio" name="bncc" value="Já começamos de forma pontual"><span>Já começamos de forma pontual</span></label>
+          <label class="mq-item"><input type="radio" name="bncc" value="Sim, tem currículo e materiais definidos"><span>Sim, tem currículo definido</span></label>
+          <label class="mq-item"><input type="radio" name="bncc" value="Não sei dizer no momento"><span>Não sei dizer</span></label>
+        </div>
+      </div>
+
+      <div class="mq-q">
+        <div class="mq-label"><span class="mq-num">04</span>Como está a infraestrutura digital das escolas?</div>
+        <div class="mq-list cols-2">
+          <label class="mq-item"><input type="radio" name="infra" value="Conexão ruim, poucos computadores"><span>Conexão ruim, poucos PCs</span></label>
+          <label class="mq-item"><input type="radio" name="infra" value="Conexão razoável, alguns laboratórios/tablets"><span>Conexão razoável, alguns tablets</span></label>
+          <label class="mq-item"><input type="radio" name="infra" value="Boa conexão, maioria das escolas equipada"><span>Boa conexão, maioria equipada</span></label>
+          <label class="mq-item"><input type="radio" name="infra" value="Excelente infraestrutura em toda a rede"><span>Excelente em toda a rede</span></label>
+        </div>
+      </div>
+
+      <div class="mq-q">
+        <div class="mq-label"><span class="mq-num">05</span>Qual é a maior prioridade da secretaria agora?</div>
+        <div class="mq-list">
+          <label class="mq-item"><input type="radio" name="prioridade" value="Atender a obrigatoriedade da BNCC Computação (2026)"><span>Atender a BNCC Computação de 2026</span></label>
+          <label class="mq-item"><input type="radio" name="prioridade" value="Melhorar o IDEB / indicadores de aprendizagem"><span>Melhorar o IDEB / aprendizagem</span></label>
+          <label class="mq-item"><input type="radio" name="prioridade" value="Formar e reter os professores da rede"><span>Formar e reter professores</span></label>
+          <label class="mq-item"><input type="radio" name="prioridade" value="Modernizar a educação como marca do mandato"><span>Marca de mandato / inovação</span></label>
+          <label class="mq-item"><input type="radio" name="prioridade" value="Todas as anteriores"><span>Todas as anteriores</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mq-counter" id="mq-counter"><b>0</b> de 5 perguntas respondidas</div>
+    <button type="button" class="mq-cta" id="mq-cta" disabled>Responda as 5 perguntas para continuar</button>
+    <div class="mq-fine">🔒 Suas respostas são confidenciais · Atendimento em até 24h úteis</div>
+  </div>
+
   <h2>Por que algumas prefeituras ainda não começaram</h2>
 
   <p>Apesar do prazo apertado, a reportagem ouviu gestores públicos que apontam três razões para o atraso: desconhecimento da resolução (muitos prefeitos só souberam da obrigatoriedade no final de 2025), dificuldade de compreender como encaixar o tema no currículo existente, e a crença equivocada de que "a escola não tem infraestrutura para ensinar IA".</p>
@@ -710,7 +892,96 @@
   <div style="margin-top:12px;font-size:11px;color:#6B7280">© 2026 · Todos os direitos reservados · LGPD · Política de Privacidade</div>
 </footer>
 
+<!-- STICKY MOBILE CTA (só aparece em < 760px) -->
+<div class="sticky-mobile-cta">
+  <a href="#mq" id="sticky-cta-btn">⚡ Fazer diagnóstico gratuito</a>
+  <div class="tiny">90 segundos · sem compromisso · 24h pra resposta</div>
+</div>
+
 <script>
+// ============ MINI QUIZ ============
+(function(){
+  const mq = document.getElementById('mq');
+  if(!mq) return;
+  const fields = ['cargo','alunos','bncc','infra','prioridade'];
+  const counter = document.getElementById('mq-counter');
+  const fill = document.getElementById('mq-fill');
+  const cta = document.getElementById('mq-cta');
+
+  function answered(){
+    return fields.filter(f => mq.querySelector(`input[name="${f}"]:checked`));
+  }
+  function refresh(){
+    const done = answered().length;
+    const pct = Math.round((done/fields.length)*100);
+    counter.innerHTML = `<b>${done}</b> de ${fields.length} perguntas respondidas`;
+    fill.style.width = pct + '%';
+    if(done === fields.length){
+      cta.disabled = false;
+      cta.textContent = 'Receber meu plano personalizado →';
+    } else {
+      cta.disabled = true;
+      cta.textContent = `Faltam ${fields.length - done} pergunta${fields.length - done !== 1 ? 's' : ''} para continuar`;
+    }
+  }
+
+  // Marca visual no item selecionado
+  mq.addEventListener('change', (e) => {
+    if(e.target.tagName !== 'INPUT') return;
+    const name = e.target.name;
+    mq.querySelectorAll(`.mq-item input[name="${name}"]`).forEach(i => {
+      i.closest('.mq-item').classList.remove('checked');
+    });
+    e.target.closest('.mq-item').classList.add('checked');
+    refresh();
+  });
+
+  // Clicar em qualquer lugar do label marca
+  mq.querySelectorAll('.mq-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const input = item.querySelector('input');
+      if(!input) return;
+      if(e.target !== input){
+        input.checked = true;
+        input.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    });
+  });
+
+  // CTA envia respostas pro contato.html via querystring
+  cta.addEventListener('click', () => {
+    if(cta.disabled) return;
+    const params = {};
+    fields.forEach(f => {
+      const sel = mq.querySelector(`input[name="${f}"]:checked`);
+      if(sel) params[f] = sel.value;
+    });
+    try{ sessionStorage.setItem('diag', JSON.stringify(params)); }catch(e){}
+    const qs = new URLSearchParams(params).toString();
+    window.location.href = 'contato.html?' + qs;
+  });
+
+  refresh();
+})();
+
+// ============ STICKY CTA hide quando mq em viewport ============
+(function(){
+  const sticky = document.querySelector('.sticky-mobile-cta');
+  const mq = document.getElementById('mq');
+  if(!sticky || !mq || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        sticky.style.transform = 'translateY(100%)';
+        sticky.style.transition = 'transform .3s ease';
+      } else {
+        sticky.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+  io.observe(mq);
+})();
+
 // Dynamic date
 const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const dias  = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];

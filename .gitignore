@@ -25,3 +25,4 @@ npm-debug.log*
 # Temp do preview (gerados pelo gerar-guia-financiamento.py)
 materiais/preview-*.jpg
 materiais/tabela-*.jpg
+.vercel
