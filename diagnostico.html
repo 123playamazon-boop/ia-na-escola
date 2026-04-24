@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Diagnóstico gratuito — IA na Escola</title>
+<meta name="description" content="Diagnóstico rápido de prontidão do seu município para a BNCC Computação e o ensino de Inteligência Artificial na rede pública." />
+<style>
+  :root{
+    --azul:#0B3D91;--azul-claro:#1D4ED8;--azul-bg:#EEF4FF;
+    --verde:#0F9D58;--laranja:#F97316;--laranja-escuro:#EA580C;
+    --cinza-900:#0F172A;--cinza-700:#334155;--cinza-500:#64748B;
+    --cinza-200:#E2E8F0;--cinza-100:#F1F5F9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+    color:var(--cinza-900);line-height:1.6;
+    background:linear-gradient(180deg,#F8FAFF 0%,#EEF4FF 100%);
+    min-height:100vh;
+  }
+  header{
+    background:#fff;border-bottom:1px solid var(--cinza-200);
+    padding:16px 24px;position:sticky;top:0;z-index:50;
+  }
+  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--azul)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;
+  }
+  .back{font-size:14px;color:var(--cinza-500)}
+  .back:hover{color:var(--azul)}
+  main{max-width:700px;margin:0 auto;padding:40px 24px 80px}
+
+  .progress-wrap{margin-bottom:32px}
+  .progress-label{font-size:13px;color:var(--cinza-500);margin-bottom:8px;display:flex;justify-content:space-between}
+  .progress-bar{height:6px;background:var(--cinza-200);border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--azul),var(--verde));border-radius:999px;transition:width .4s ease}
+
+  .card{
+    background:#fff;border-radius:20px;
+    box-shadow:0 12px 40px rgba(11,61,145,.1);
+    border:1px solid var(--cinza-200);overflow:hidden;
+  }
+  .card-body{padding:40px 40px 24px}
+  .card-footer-img{
+    position:relative;aspect-ratio:16/5;background:#0A0F1C;overflow:hidden;
+    border-top:1px solid var(--cinza-200);
+  }
+  .card-footer-img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease;
+  }
+  .card:hover .card-footer-img img{transform:scale(1.03)}
+  .card-footer-img::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 40%,rgba(11,61,145,.35) 100%);
+    pointer-events:none;
+  }
+  .card-footer-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:10px 20px;color:#fff;font-size:13px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+    font-style:italic;opacity:.9;text-shadow:0 1px 4px rgba(0,0,0,.5);
+    z-index:1;
+  }
+  @media(max-width:600px){
+    .card-body{padding:28px 22px 20px}
+    .card-footer-img{aspect-ratio:16/7}
+    .card-footer-cap{font-size:12px;padding:8px 14px}
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;
+    color:var(--azul);margin-bottom:12px;
+  }
+  h1{font-size:28px;line-height:1.25;margin-bottom:10px;letter-spacing:-.01em}
+  .lead{color:var(--cinza-700);margin-bottom:28px;font-size:16px}
+
+  .options{display:grid;gap:12px}
+  .option{
+    background:#fff;border:2px solid var(--cinza-200);border-radius:12px;
+    padding:18px 20px;cursor:pointer;font-size:16px;text-align:left;
+    transition:all .15s;display:flex;align-items:center;gap:14px;
+    font-family:inherit;color:var(--cinza-900);width:100%;
+    position:relative;
+  }
+  .option:hover{border-color:var(--azul-claro);background:var(--azul-bg)}
+  .option:active{transform:scale(.98)}
+  .option.selected{
+    border-color:var(--verde);background:#ECFDF5;
+    animation:pulseOk .4s ease;
+  }
+  @keyframes pulseOk{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.02);box-shadow:0 0 0 6px rgba(15,157,88,.2)}
+    100%{transform:scale(1);box-shadow:0 0 0 0 rgba(15,157,88,0)}
+  }
+  .option .dot{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--cinza-200);
+    flex-shrink:0;display:grid;place-items:center;transition:all .2s;
+  }
+  .option.selected .dot{border-color:var(--verde);background:var(--verde)}
+  .option.selected .dot::after{
+    content:"✓";color:#fff;font-size:14px;font-weight:900;line-height:1;
+  }
+  .option[disabled]{pointer-events:none;opacity:.55}
+  .option.selected[disabled]{opacity:1}
+
+  .actions{margin-top:28px;display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap;min-height:48px}
+  .btn{
+    padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;
+    border:none;cursor:pointer;font-family:inherit;transition:all .15s;
+  }
+  .btn-primary{background:var(--laranja);color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.35)}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);background:var(--laranja-escuro)}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--cinza-500)}
+  .btn-ghost:hover{color:var(--azul)}
+
+  .trust{text-align:center;color:var(--cinza-500);font-size:13px;margin-top:20px}
+  .trust span{color:var(--verde);font-weight:700}
+
+  /* Final step redirect */
+  .loading{text-align:center;padding:20px}
+  .spinner{
+    width:48px;height:48px;border:4px solid var(--cinza-200);border-top-color:var(--azul);
+    border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media(max-width:600px){
+    h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">IA</div>
+      <span>IA na Escola</span>
+    </a>
+    <a href="index.html" class="back">← Voltar ao site</a>
+  </div>
+</header>
+
+<main>
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="step-label">Pergunta 1 de 5</span><span id="step-pct">20%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:20%"></div></div>
+  </div>
+
+  <div class="card" id="card">
+    <!-- Rendered by JS -->
+  </div>
+
+  <div class="trust">
+    <span>🔒</span> Suas respostas são confidenciais. Nada é compartilhado sem autorização.
+    &nbsp;·&nbsp;
+    <button id="sound-toggle" aria-label="Ativar ou desativar som"
+      style="background:none;border:0;cursor:pointer;color:var(--cinza-500);font-family:inherit;font-size:13px;padding:0">
+      <span id="sound-icon">🔊</span> <span id="sound-label">Som</span>
+    </button>
+  </div>
+</main>
+
+<!-- Canvas-confetti pra festa no final -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+const questions = [
+  {
+    eyebrow:"Início",
+    image:"https://images.unsplash.com/photo-1573496546471-398eacdbd679?w=1200&auto=format&fit=crop&q=75",
+    imageAlt:"Duas gestoras discutindo planejamento em frente a um quadro branco",
+    imageCap:"Seu perfil nos ajuda a direcionar a análise da rede.",
+    title:"Qual é o seu papel na gestão da educação pública?",
+    sub:"Isso nos ajuda a personalizar o plano que vamos apresentar.",
+    key:"cargo",
+    options:[
+      "Secretário(a) Municipal / Estadual de Educação",
+      "Equipe técnica da secretaria (diretor pedagógico, coordenador)",
+      "Prefeito(a), vereador(a) ou assessoria política",
+      "Diretor(a) ou coordenador(a) de escola pública",
+      "Outro (empresa parceira, consultoria, terceiro setor)"
+    ]
+  },
+  {
+    eyebrow:"Tamanho da rede",
+    image:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&auto=format&fit=crop&q=75",
+    imageAlt:"Sala de aula de escola pública vazia, com quadro negro e carteiras",
+    imageCap:"O porte da rede define o modelo de implementação.",
+    title:"Quantos alunos estão matriculados na rede hoje?",
+    sub:"Precisamos estimar o tamanho da implementação.",
+    key:"alunos",
+    options:[
+      "Até 2.000 alunos",
+      "De 2.001 a 10.000 alunos",
+      "De 10.001 a 30.000 alunos",
+      "Mais de 30.000 alunos",
+      "Ainda não sei / preciso confirmar"
+    ]
+  },
+  {
+    eyebrow:"Situação BNCC",
+    image:"https://images.unsplash.com/photo-1758270704534-fd9715bffc0e?w=1200&auto=format&fit=crop&q=75",
+    imageAlt:"Estudantes olhando uma tela, em contexto de aprendizado",
+    imageCap:"A BNCC Computação passa a ser obrigatória em 2026.",
+    title:"O município já está implementando a BNCC Computação?",
+    sub:"Lembre que em 2026 a implementação passa a ser obrigatória.",
+    key:"bncc",
+    options:[
+      "Não, ainda não começamos",
+      "Estamos planejando para 2026",
+      "Já começamos de forma pontual",
+      "Sim, tem currículo e materiais definidos",
+      "Não sei dizer no momento"
+    ]
+  },
+  {
+    eyebrow:"Infraestrutura",
+    image:"https://images.unsplash.com/photo-1723987135977-ae935608939e?w=1200&auto=format&fit=crop&q=75",
+    imageAlt:"Estudante usando computador e celular em um ambiente de aprendizado",
+    imageCap:"Trabalhamos com qualquer cenário de infraestrutura.",
+    title:"Como está a infraestrutura digital nas escolas da rede?",
+    sub:"Ajuste honesto — trabalhamos com qualquer cenário.",
+    key:"infra",
+    options:[
+      "Conexão ruim, poucos computadores",
+      "Conexão razoável, alguns laboratórios/tablets",
+      "Boa conexão, maioria das escolas equipada",
+      "Excelente infraestrutura em toda a rede"
+    ]
+  },
+  {
+    eyebrow:"Prioridade",
+    image:"https://images.unsplash.com/photo-1525829528215-ffae12a76ac8?w=1200&auto=format&fit=crop&q=75",
+    imageAlt:"Criança aprendendo com tablet",
+    imageCap:"No fim do dia, é por elas que tudo isso existe.",
+    title:"Qual é a maior prioridade da sua secretaria agora?",
+    sub:"Uma última pergunta para fecharmos o diagnóstico.",
+    key:"prioridade",
+    options:[
+      "Atender a obrigatoriedade da BNCC Computação (2026)",
+      "Melhorar o IDEB / indicadores de aprendizagem",
+      "Formar e reter os professores da rede",
+      "Modernizar a educação como marca do mandato",
+      "Todas as anteriores"
+    ]
+  }
+];
+
+let current = 0;
+let transitioning = false;
+const answers = {};
+
+const card = document.getElementById("card");
+const progressFill = document.getElementById("progress-fill");
+const stepLabel = document.getElementById("step-label");
+const stepPct = document.getElementById("step-pct");
+
+// ===== SOM (Web Audio API) =====
+let audioCtx = null;
+let soundOn = true;
+try{
+  const stored = localStorage.getItem("diag_sound");
+  if(stored === "off") soundOn = false;
+}catch(e){}
+
+function ensureAudio(){
+  if(audioCtx) return audioCtx;
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(Ctx) audioCtx = new Ctx();
+  }catch(e){}
+  return audioCtx;
+}
+
+function playTone(freq, duration, volume=0.12, type='sine', delay=0){
+  if(!soundOn) return;
+  const ctx = ensureAudio(); if(!ctx) return;
+  try{
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  }catch(e){}
+}
+
+function playClick(){
+  // tom agradável (A5 -> E6), curtinho
+  playTone(880, 0.08, 0.10, 'sine');
+  playTone(1318.5, 0.10, 0.08, 'sine', 0.04);
+}
+function playSuccess(){
+  // arpejo alegre (C-E-G-C) tipo "ding-dong"
+  playTone(523.25, 0.18, 0.14, 'triangle', 0.00);  // C5
+  playTone(659.25, 0.18, 0.14, 'triangle', 0.12);  // E5
+  playTone(783.99, 0.20, 0.14, 'triangle', 0.24);  // G5
+  playTone(1046.5, 0.35, 0.16, 'triangle', 0.36);  // C6
+}
+
+// Sound toggle UI
+const soundIcon = document.getElementById("sound-icon");
+const soundLabel = document.getElementById("sound-label");
+function refreshSoundUI(){
+  if(soundIcon) soundIcon.textContent = soundOn ? "🔊" : "🔇";
+  if(soundLabel) soundLabel.textContent = soundOn ? "Som" : "Sem som";
+}
+refreshSoundUI();
+document.getElementById("sound-toggle").addEventListener("click", (e)=>{
+  e.preventDefault();
+  soundOn = !soundOn;
+  try{ localStorage.setItem("diag_sound", soundOn?"on":"off"); }catch(e){}
+  refreshSoundUI();
+  if(soundOn){ ensureAudio(); playClick(); }
+});
+
+// ===== RENDER =====
+function render(){
+  const q = questions[current];
+  const selected = answers[q.key];
+  const pct = Math.round(((current+1)/questions.length)*100);
+  progressFill.style.width = pct + "%";
+  stepLabel.textContent = `Pergunta ${current+1} de ${questions.length}`;
+  stepPct.textContent = pct + "%";
+
+  card.innerHTML = `
+    <div class="card-body">
+      <div class="eyebrow">${q.eyebrow}</div>
+      <h1>${q.title}</h1>
+      <p class="lead">${q.sub}</p>
+      <div class="options">
+        ${q.options.map((opt)=>`
+          <button class="option ${selected===opt?"selected":""}" data-opt="${encodeURIComponent(opt)}">
+            <span class="dot"></span>
+            <span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="actions">
+        ${current===0 ? "" : `<button class="btn btn-ghost" id="back-btn">← Anterior</button>`}
+      </div>
+    </div>
+    ${q.image ? `
+      <div class="card-footer-img">
+        <img src="${q.image}" alt="${q.imageAlt||''}" loading="lazy"/>
+        ${q.imageCap ? `<div class="card-footer-cap">${q.imageCap}</div>` : ''}
+      </div>
+    ` : ''}
+  `;
+
+  card.querySelectorAll(".option").forEach(btn=>{
+    btn.addEventListener("click", ()=> selectOption(btn, q));
+  });
+  document.getElementById("back-btn")?.addEventListener("click",()=>{
+    if(transitioning) return;
+    if(current>0){ current--; render(); }
+  });
+}
+
+function selectOption(btn, q){
+  if(transitioning) return;
+  transitioning = true;
+
+  const value = decodeURIComponent(btn.dataset.opt);
+  answers[q.key] = value;
+
+  // feedback visual — limpa outras, marca essa
+  card.querySelectorAll(".option").forEach(b=>{
+    b.classList.remove("selected");
+    b.setAttribute("disabled","");
+  });
+  btn.classList.add("selected");
+
+  // som
+  playClick();
+
+  // avança após delay pra mostrar a seleção
+  const isLast = current === questions.length-1;
+  setTimeout(()=>{
+    transitioning = false;
+    if(isLast){ finish(); }
+    else { current++; render(); }
+  }, 450);
+}
+
+// ===== FIM + CONFETE =====
+function finish(){
+  progressFill.style.width = "100%";
+  stepLabel.textContent = "Finalizando";
+  stepPct.textContent = "100%";
+
+  card.innerHTML = `
+    <div class="card-body" style="text-align:center;padding:56px 40px">
+      <div style="font-size:56px;margin-bottom:8px">🎉</div>
+      <h1>Diagnóstico concluído!</h1>
+      <p class="lead" style="margin-top:10px">Estamos montando a análise personalizada para o seu município. Redirecionando...</p>
+      <div class="spinner" style="margin-top:28px"></div>
+    </div>
+  `;
+
+  playSuccess();
+  fireConfetti();
+
+  // Salvar e redirecionar
+  try{ sessionStorage.setItem("diag", JSON.stringify(answers)); }catch(e){}
+  const qs = new URLSearchParams(answers).toString();
+  setTimeout(()=>{ window.location.href = "contato.html?" + qs; }, 2800);
+}
+
+function fireConfetti(){
+  if(typeof confetti !== "function") return;
+  const defaults = { startVelocity: 35, spread: 360, ticks: 60, zIndex: 9999 };
+  const colors = ['#0B3D91','#1D4ED8','#F97316','#FBBF24','#0F9D58','#EF4444'];
+
+  // tiro inicial largo
+  confetti({ ...defaults, particleCount: 160, spread: 100, origin: { y: 0.6 }, colors });
+
+  // tiros laterais em sequência
+  setTimeout(()=> confetti({ ...defaults, particleCount: 80, angle: 60,  spread: 55, origin: { x: 0,   y: 0.7 }, colors }), 200);
+  setTimeout(()=> confetti({ ...defaults, particleCount: 80, angle: 120, spread: 55, origin: { x: 1,   y: 0.7 }, colors }), 400);
+  setTimeout(()=> confetti({ ...defaults, particleCount: 120, spread: 90, origin: { y: 0.5 }, colors }), 700);
+}
+
+render();
+</script>
+
+</body>
+</html>

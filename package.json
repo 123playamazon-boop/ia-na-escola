@@ -1,0 +1,11 @@
+{
+  "name": "ia-na-escola-funil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Funil de captação de leads B2G para municípios brasileiros — IA na Escola",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

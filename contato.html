@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Falar com nosso time — IA na Escola</title>
+<meta name="description" content="Preencha seus dados e nosso time entra em contato em até 24h úteis com um plano personalizado para o seu município." />
+<style>
+  :root{
+    --azul:#0B3D91;--azul-claro:#1D4ED8;--azul-bg:#EEF4FF;
+    --verde:#0F9D58;--laranja:#F97316;--laranja-escuro:#EA580C;
+    --cinza-900:#0F172A;--cinza-700:#334155;--cinza-500:#64748B;
+    --cinza-200:#E2E8F0;--cinza-100:#F1F5F9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+    color:var(--cinza-900);line-height:1.6;
+    background:linear-gradient(180deg,#F8FAFF 0%,#EEF4FF 100%);
+    min-height:100vh;
+  }
+  header{
+    background:#fff;border-bottom:1px solid var(--cinza-200);
+    padding:16px 24px;position:sticky;top:0;z-index:50;
+  }
+  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--azul)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;
+  }
+  .back{font-size:14px;color:var(--cinza-500)}
+  .back:hover{color:var(--azul)}
+
+  main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+  .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+
+  /* Left: plan summary */
+  .plan{
+    background:#fff;border-radius:20px;padding:32px;
+    box-shadow:0 12px 40px rgba(11,61,145,.08);
+    border:1px solid var(--cinza-200);
+    position:sticky;top:100px;
+  }
+  .plan .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;
+    color:var(--verde);margin-bottom:10px;
+  }
+  .plan h2{font-size:24px;line-height:1.25;margin-bottom:14px;letter-spacing:-.01em}
+  .plan-sub{color:var(--cinza-700);margin-bottom:24px;font-size:15px}
+
+  .summary{background:var(--azul-bg);border-radius:12px;padding:20px;margin-bottom:24px}
+  .summary h3{font-size:14px;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+  .summary dl{display:grid;gap:10px}
+  .summary .row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+  .summary dt{color:var(--cinza-500)}
+  .summary dd{color:var(--cinza-900);font-weight:600;text-align:right}
+  .summary .empty{color:var(--cinza-500);font-size:13px;font-style:italic}
+
+  .includes{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+  .includes li{display:flex;gap:10px;font-size:15px;color:var(--cinza-700)}
+  .includes li::before{content:"✓";color:var(--verde);font-weight:800}
+
+  .price{
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    color:#fff;padding:20px;border-radius:12px;text-align:center;
+  }
+  .price .label{font-size:13px;opacity:.85;margin-bottom:4px}
+  .price .value{font-size:24px;font-weight:800;margin-bottom:4px}
+  .price .fine{font-size:12px;opacity:.8}
+
+  /* Right: form */
+  .form{
+    background:#fff;border-radius:20px;padding:40px;
+    box-shadow:0 12px 40px rgba(11,61,145,.1);
+    border:1px solid var(--cinza-200);
+  }
+  .form .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;
+    color:var(--azul);margin-bottom:10px;
+  }
+  .form h1{font-size:26px;line-height:1.25;margin-bottom:10px;letter-spacing:-.01em}
+  .form .lead{color:var(--cinza-700);font-size:15px;margin-bottom:28px}
+
+  .field{display:grid;gap:6px;margin-bottom:18px}
+  .field label{font-size:13px;font-weight:600;color:var(--cinza-700)}
+  .field label .req{color:#DC2626}
+  .field input,.field select,.field textarea{
+    border:1.5px solid var(--cinza-200);border-radius:10px;padding:12px 14px;
+    font-size:15px;font-family:inherit;transition:border-color .15s;
+    background:#fff;color:var(--cinza-900);width:100%;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(29,78,216,.1);
+  }
+  .field textarea{resize:vertical;min-height:90px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .checkbox{display:flex;align-items:flex-start;gap:10px;margin-bottom:22px;font-size:14px;color:var(--cinza-700)}
+  .checkbox input{margin-top:3px}
+
+  .submit{
+    width:100%;padding:16px;border-radius:12px;font-size:16px;font-weight:800;
+    background:var(--laranja);color:#fff;border:none;cursor:pointer;
+    box-shadow:0 8px 24px rgba(249,115,22,.35);transition:all .15s;
+    font-family:inherit;
+  }
+  .submit:hover{transform:translateY(-2px);background:var(--laranja-escuro)}
+  .submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  .trust{display:flex;gap:16px;justify-content:center;margin-top:20px;color:var(--cinza-500);font-size:12px;flex-wrap:wrap}
+  .trust span{display:inline-flex;align-items:center;gap:4px}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;gap:24px}
+    .plan{position:static;order:2}
+    .form{padding:28px 22px;order:1}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">IA</div>
+      <span>IA na Escola</span>
+    </a>
+    <a href="diagnostico.html" class="back">← Refazer diagnóstico</a>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+
+    <!-- Form -->
+    <div class="form">
+      <div class="eyebrow">Último passo</div>
+      <h1>Receba um plano personalizado para o seu município.</h1>
+      <p class="lead">Preencha os dados abaixo. Nosso time de relacionamento com o setor público entra em contato em até <strong>24h úteis</strong> com a proposta feita para a sua rede.</p>
+
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" name="nome" required placeholder="Como gostaria de ser chamado(a)?" />
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="cargo">Cargo <span class="req">*</span></label>
+            <input type="text" id="cargo" name="cargo" required placeholder="Ex: Secretário de Educação" />
+          </div>
+          <div class="field">
+            <label for="orgao">Órgão / Instituição <span class="req">*</span></label>
+            <input type="text" id="orgao" name="orgao" required placeholder="Ex: Secretaria Municipal de Educação" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="municipio">Município <span class="req">*</span></label>
+            <input type="text" id="municipio" name="municipio" required placeholder="Ex: Campinas" />
+          </div>
+          <div class="field">
+            <label for="uf">Estado (UF) <span class="req">*</span></label>
+            <select id="uf" name="uf" required>
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
+              <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
+              <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+              <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
+              <option>SE</option><option>TO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="email">E-mail <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="seu@email.gov.br" />
+          </div>
+          <div class="field">
+            <label for="telefone">WhatsApp / Telefone <span class="req">*</span></label>
+            <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mensagem">O que é mais importante para o seu município? (opcional)</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Conte rapidamente sobre o contexto da sua rede, prazos, prioridades..."></textarea>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" id="consent" required />
+          <span>Autorizo o contato por e-mail e WhatsApp para receber a proposta e aceito a <a href="#" style="color:var(--azul);text-decoration:underline">Política de Privacidade</a> (LGPD).</span>
+        </label>
+
+        <button type="submit" class="submit" id="submitBtn">Receber plano do meu município →</button>
+
+        <div class="trust">
+          <span>🔒 Dados protegidos pela LGPD</span>
+          <span>✅ Sem compromisso</span>
+          <span>⚡ Resposta em 24h úteis</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Plan summary -->
+    <aside class="plan">
+      <div class="eyebrow">Seu diagnóstico</div>
+      <h2>Plano IA na Escola — customizado para a sua rede</h2>
+      <p class="plan-sub">Este resumo é baseado nas respostas do diagnóstico. A proposta final é detalhada pela nossa equipe após o contato.</p>
+
+      <div class="summary">
+        <h3>📋 Suas respostas</h3>
+        <dl id="summary-list">
+          <div class="empty">Preencha o diagnóstico para ver aqui seu perfil.</div>
+        </dl>
+      </div>
+
+      <h3 style="font-size:14px;color:var(--cinza-900);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em">Inclui na proposta</h3>
+      <ul class="includes">
+        <li>Currículo completo de IA (1º ao 9º ano)</li>
+        <li>Plataforma dos alunos (on + offline)</li>
+        <li>Formação de 40h para professores</li>
+        <li>Painel de indicadores para a secretaria</li>
+        <li>Conformidade com BNCC Computação</li>
+        <li>Suporte pedagógico no 1º ano de operação</li>
+      </ul>
+
+      <div class="price">
+        <div class="label">Investimento estimado</div>
+        <div class="value">a partir de R$ 0,95</div>
+        <div class="fine">por aluno / dia letivo · proposta final após diagnóstico</div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<script>
+// Fill summary from query string OR sessionStorage
+function renderSummary(){
+  const params = new URLSearchParams(window.location.search);
+  let data = {};
+  if([...params.keys()].length){
+    params.forEach((v,k)=>{data[k]=v});
+  } else {
+    try{ data = JSON.parse(sessionStorage.getItem("diag") || "{}"); }catch(e){}
+  }
+  const labels = {
+    cargo:"Cargo",
+    alunos:"Tamanho da rede",
+    bncc:"Situação BNCC",
+    infra:"Infraestrutura",
+    prioridade:"Prioridade"
+  };
+  const list = document.getElementById("summary-list");
+  const entries = Object.keys(labels).filter(k=>data[k]);
+  if(!entries.length){
+    list.innerHTML = `<div class="empty"><a href="diagnostico.html" style="color:var(--azul);text-decoration:underline">Fazer diagnóstico</a> para personalizar este plano.</div>`;
+    return;
+  }
+  list.innerHTML = entries.map(k=>`
+    <div class="row">
+      <dt>${labels[k]}</dt>
+      <dd>${data[k]}</dd>
+    </div>
+  `).join("");
+
+  // Prefill cargo in the form if present
+  if(data.cargo){
+    const cargoMap = {
+      "Secretário(a) Municipal / Estadual de Educação":"Secretário(a) de Educação",
+      "Equipe técnica da secretaria (diretor pedagógico, coordenador)":"Equipe técnica da secretaria",
+      "Prefeito(a), vereador(a) ou assessoria política":"Prefeito(a) / assessoria",
+      "Diretor(a) ou coordenador(a) de escola pública":"Diretor(a) de escola"
+    };
+    const el = document.getElementById("cargo");
+    if(el && !el.value) el.value = cargoMap[data.cargo] || "";
+  }
+}
+renderSummary();
+
+// Submit
+document.getElementById("leadForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  const form = e.target;
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Enviando...";
+
+  const fd = new FormData(form);
+  const payload = Object.fromEntries(fd.entries());
+  // merge diagnóstico
+  try{
+    const diag = JSON.parse(sessionStorage.getItem("diag") || "{}");
+    Object.keys(diag).forEach(k=>payload["diag_"+k]=diag[k]);
+  }catch(e){}
+  payload.origem = "funil-iaescola";
+  payload.timestamp = new Date().toISOString();
+
+  try{
+    const r = await fetch("/api/lead", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    const data = await r.json().catch(()=>({}));
+    if(!r.ok){
+      throw new Error(data?.error || "Erro ao enviar (HTTP "+r.status+")");
+    }
+    // Guarda pra personalizar a página de obrigado
+    if(data.protocolo) payload.protocolo = data.protocolo;
+    sessionStorage.setItem("lead", JSON.stringify(payload));
+    window.location.href = "obrigado.html";
+  }catch(err){
+    console.error("[lead] falha no envio:", err);
+    btn.disabled = false;
+    btn.textContent = "Receber plano do meu município →";
+    alert("Não foi possível enviar agora: " + (err.message || "tente novamente em instantes") + ". Se persistir, mande os dados direto para o nosso e-mail.");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Dependências
+node_modules/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Temp do preview (gerados pelo gerar-guia-financiamento.py)
+materiais/preview-*.jpg
+materiais/tabela-*.jpg

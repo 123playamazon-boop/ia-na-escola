@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Recebemos seus dados — IA na Escola</title>
+<meta name="description" content="Obrigado! Recebemos seus dados e nosso time entra em contato em até 24h úteis." />
+<style>
+  :root{
+    --azul:#0B3D91;--azul-claro:#1D4ED8;--azul-bg:#EEF4FF;
+    --verde:#0F9D58;--laranja:#F97316;--laranja-escuro:#EA580C;
+    --cinza-900:#0F172A;--cinza-700:#334155;--cinza-500:#64748B;
+    --cinza-200:#E2E8F0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+    color:var(--cinza-900);line-height:1.6;
+    background:linear-gradient(180deg,#F8FAFF 0%,#EEF4FF 100%);
+    min-height:100vh;
+  }
+  header{
+    background:#fff;border-bottom:1px solid var(--cinza-200);
+    padding:16px 24px;
+  }
+  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--azul)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;
+  }
+  main{max-width:760px;margin:0 auto;padding:60px 24px}
+  .hero-confirm{
+    background:#fff;border-radius:20px;padding:48px 40px;text-align:center;
+    box-shadow:0 12px 40px rgba(11,61,145,.1);border:1px solid var(--cinza-200);
+    margin-bottom:32px;
+  }
+  .badge{
+    width:80px;height:80px;border-radius:50%;
+    background:linear-gradient(135deg,var(--verde) 0%,#22C55E 100%);
+    display:grid;place-items:center;margin:0 auto 24px;
+    box-shadow:0 12px 32px rgba(15,157,88,.35);
+  }
+  .badge svg{width:40px;height:40px;color:#fff}
+  h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
+  .lead{color:var(--cinza-700);font-size:17px;margin-bottom:0}
+  .lead strong{color:var(--azul)}
+
+  .next-steps{
+    background:#fff;border-radius:20px;padding:36px;
+    box-shadow:0 8px 24px rgba(11,61,145,.06);border:1px solid var(--cinza-200);
+    margin-bottom:24px;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;
+    color:var(--azul);margin-bottom:10px;
+  }
+  h2{font-size:22px;margin-bottom:22px}
+  .step-list{list-style:none;display:grid;gap:16px}
+  .step-list li{display:flex;gap:16px;align-items:flex-start}
+  .step-num{
+    width:36px;height:36px;border-radius:50%;background:var(--azul-bg);color:var(--azul);
+    display:grid;place-items:center;font-weight:800;flex-shrink:0;
+  }
+  .step-list h3{font-size:16px;margin-bottom:2px}
+  .step-list p{font-size:14px;color:var(--cinza-700)}
+
+  .links{
+    background:#fff;border-radius:20px;padding:36px;text-align:center;
+    border:1px solid var(--cinza-200);
+  }
+  .link-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;
+    border:none;cursor:pointer;font-family:inherit;text-decoration:none;
+    display:inline-block;transition:all .15s;
+  }
+  .btn-primary{background:var(--laranja);color:#fff}
+  .btn-primary:hover{background:var(--laranja-escuro);transform:translateY(-1px)}
+  .btn-secondary{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+  .btn-secondary:hover{background:var(--azul);color:#fff}
+
+  .protocol{
+    background:var(--azul-bg);border-radius:12px;padding:16px 20px;margin-top:24px;
+    font-size:14px;color:var(--azul);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  }
+  .protocol code{background:#fff;padding:4px 10px;border-radius:6px;font-weight:700;font-family:'SF Mono',Monaco,monospace}
+
+  @media(max-width:600px){
+    .hero-confirm{padding:36px 24px}
+    h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">IA</div>
+      <span>IA na Escola</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="hero-confirm">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h1>Recebemos seus dados, <span id="nome-user">gestor(a)</span>!</h1>
+    <p class="lead">Nosso time de relacionamento com o setor público entrará em contato em até <strong>24 horas úteis</strong> com uma proposta personalizada para o seu município.</p>
+    <div class="protocol">
+      <span>Protocolo de atendimento</span>
+      <code id="protocolo">—</code>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <div class="eyebrow">Enquanto isso...</div>
+    <h2>O que acontece agora</h2>
+    <ol class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div>
+          <h3>Análise da sua rede (hoje)</h3>
+          <p>Nossos especialistas cruzam suas respostas com dados públicos do município (IDEB, Saeb, Censo Escolar) para entregar um diagnóstico preciso.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div>
+          <h3>Contato do nosso time (em até 24h úteis)</h3>
+          <p>Você recebe uma ligação ou mensagem no WhatsApp para agendar uma reunião de 30 minutos — online ou presencial.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div>
+          <h3>Proposta customizada (até 5 dias úteis)</h3>
+          <p>Você recebe a proposta por escrito com escopo, investimento, cronograma e as fontes de financiamento disponíveis.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div>
+          <h3>Piloto ou implementação</h3>
+          <p>Dependendo do porte da rede, recomendamos começar com uma escola-piloto ou já com implementação completa para 2027.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="links">
+    <div class="eyebrow">Enquanto espera</div>
+    <h2 style="margin-bottom:6px">Materiais que podem te ajudar</h2>
+    <p style="color:var(--cinza-700);font-size:15px">Conteúdos para preparar sua secretaria e compartilhar com a equipe.</p>
+    <div class="link-row">
+      <a href="index.html#faq" class="btn btn-secondary">Ler FAQ completo</a>
+      <a href="index.html#solucao" class="btn btn-secondary">Rever a solução</a>
+      <a href="index.html" class="btn btn-primary">Voltar ao início</a>
+    </div>
+  </div>
+</main>
+
+<script>
+// Personalize confirmation
+let lead = {};
+try{ lead = JSON.parse(sessionStorage.getItem("lead") || "{}"); }catch(e){}
+if(lead.nome){
+  const firstName = lead.nome.split(" ")[0];
+  document.getElementById("nome-user").textContent = firstName;
+}
+// Protocol number (do backend, com fallback local)
+const proto = lead.protocolo || ("IAE-" + new Date().getFullYear() + "-" + Math.floor(100000 + Math.random()*900000));
+document.getElementById("protocolo").textContent = proto;
+</script>
+
+</body>
+</html>

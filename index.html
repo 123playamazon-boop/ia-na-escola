@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA na Escola — Inteligência Artificial para a Educação Pública Brasileira</title>
+<meta name="description" content="Plataforma + currículo + formação para que crianças da rede pública aprendam Inteligência Artificial em sala de aula. Metodologia inspirada em programas dos EUA, adaptada à BNCC Computação. Para municípios e secretarias de educação." />
+<style>
+  :root{
+    --azul:#0B3D91;
+    --azul-claro:#1D4ED8;
+    --azul-bg:#EEF4FF;
+    --verde:#0F9D58;
+    --laranja:#F97316;
+    --laranja-escuro:#EA580C;
+    --amarelo:#FFC107;
+    --cinza-900:#0F172A;
+    --cinza-700:#334155;
+    --cinza-500:#64748B;
+    --cinza-200:#E2E8F0;
+    --cinza-100:#F1F5F9;
+    --branco:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+    color:var(--cinza-900);
+    line-height:1.6;
+    background:var(--branco);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* ---- HEADER ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--cinza-200);
+  }
+  .nav{
+    max-width:1200px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--azul)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;
+    box-shadow:0 4px 12px rgba(11,61,145,.25);
+  }
+  .nav-links{display:flex;gap:28px;font-size:15px;color:var(--cinza-700)}
+  .nav-links a:hover{color:var(--azul)}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px;
+    transition:transform .15s,box-shadow .15s;border:none;cursor:pointer;
+  }
+  .btn-primary{background:var(--laranja);color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(249,115,22,.45);background:var(--laranja-escuro)}
+  .btn-secondary{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+  .btn-secondary:hover{background:var(--azul);color:#fff}
+  .btn-ghost{background:transparent;color:var(--azul);font-weight:700}
+  @media(max-width:800px){.nav-links{display:none}}
+
+  /* ---- HERO ---- */
+  .hero{
+    background:
+      radial-gradient(circle at 20% 10%,rgba(29,78,216,.15),transparent 50%),
+      radial-gradient(circle at 80% 90%,rgba(249,115,22,.12),transparent 50%),
+      linear-gradient(180deg,#F8FAFF 0%,#EEF4FF 100%);
+    padding:80px 24px 100px;
+    position:relative;overflow:hidden;
+  }
+  .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;color:var(--azul);font-weight:700;font-size:13px;
+    padding:6px 14px;border-radius:999px;border:1px solid var(--azul);
+    margin-bottom:24px;
+  }
+  .tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--laranja);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-size:52px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  h1 span{color:var(--azul);background:linear-gradient(120deg,var(--azul),var(--verde));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero p.sub{font-size:19px;color:var(--cinza-700);margin-bottom:32px;max-width:560px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+  .hero-trust{display:flex;gap:20px;color:var(--cinza-500);font-size:14px;flex-wrap:wrap}
+  .hero-trust span{display:inline-flex;align-items:center;gap:6px}
+  .check{color:var(--verde);font-weight:700}
+
+  /* Hero visual — classroom mock */
+  .hero-visual{
+    position:relative;
+    background:#fff;border-radius:20px;padding:28px;
+    box-shadow:0 20px 60px rgba(11,61,145,.15);
+    border:1px solid var(--cinza-200);
+  }
+  .hero-visual::before{
+    content:"";position:absolute;top:-20px;right:-20px;
+    width:120px;height:120px;border-radius:50%;
+    background:linear-gradient(135deg,var(--laranja),var(--amarelo));
+    opacity:.15;z-index:-1;
+  }
+  .screen-top{display:flex;gap:6px;margin-bottom:16px}
+  .screen-top span{width:10px;height:10px;border-radius:50%;background:var(--cinza-200)}
+  .screen-top span:nth-child(1){background:#FF5F57}
+  .screen-top span:nth-child(2){background:#FEBC2E}
+  .screen-top span:nth-child(3){background:#28C840}
+  .lesson-card{background:var(--azul-bg);border-radius:12px;padding:18px;margin-bottom:12px}
+  .lesson-card h4{font-size:14px;color:var(--azul);margin-bottom:6px}
+  .lesson-card p{font-size:13px;color:var(--cinza-700)}
+  .lesson-meta{display:flex;gap:8px;margin-top:10px;font-size:11px;color:var(--cinza-500)}
+  .lesson-meta span{background:#fff;padding:3px 8px;border-radius:6px}
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{background:#fff;border:1px solid var(--cinza-200);padding:6px 10px;border-radius:8px;font-size:12px;color:var(--cinza-700)}
+  .chip.active{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+  @media(max-width:900px){
+    .hero{padding:48px 20px 64px}
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    h1{font-size:36px}
+    .hero p.sub{font-size:17px}
+  }
+
+  /* ---- ALERTA BNCC ---- */
+  .alert-bncc{
+    background:linear-gradient(135deg,#7C2D12 0%,#B45309 100%);
+    color:#fff;padding:28px 24px;
+  }
+  .alert-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .alert-icon{
+    width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.15);
+    display:grid;place-items:center;font-size:28px;flex-shrink:0;
+  }
+  .alert-text h3{font-size:20px;font-weight:800;margin-bottom:4px}
+  .alert-text p{font-size:15px;opacity:.95}
+  .alert-cta{margin-left:auto;background:#fff;color:#7C2D12;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px}
+  .alert-cta:hover{background:var(--amarelo)}
+  @media(max-width:800px){.alert-cta{margin-left:0;width:100%;text-align:center}}
+
+  /* ---- SECTION BASICS ---- */
+  section{padding:80px 24px}
+  .container{max-width:1200px;margin:0 auto}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;
+    color:var(--azul);margin-bottom:12px;
+  }
+  h2{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
+  h3{font-size:22px;line-height:1.3;font-weight:700;margin-bottom:10px}
+  .section-lead{font-size:18px;color:var(--cinza-700);max-width:720px;margin-bottom:48px}
+  @media(max-width:800px){h2{font-size:30px}section{padding:56px 20px}}
+
+  /* ---- CRISE (dados) ---- */
+  .crisis{background:var(--cinza-100)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px}
+  .stat{
+    background:#fff;border-radius:16px;padding:28px;
+    border-top:4px solid var(--laranja);
+    box-shadow:0 4px 16px rgba(0,0,0,.04);
+  }
+  .stat.green{border-top-color:var(--verde)}
+  .stat.blue{border-top-color:var(--azul)}
+  .stat.red{border-top-color:#DC2626}
+  .stat .num{font-size:44px;font-weight:800;color:var(--cinza-900);line-height:1}
+  .stat .label{font-size:15px;color:var(--cinza-700);margin-top:10px;line-height:1.4}
+  .stat .src{font-size:11px;color:var(--cinza-500);margin-top:10px;font-style:italic}
+  @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:500px){.stats-grid{grid-template-columns:1fr}}
+
+  .crisis-note{
+    background:#fff;border-left:4px solid var(--azul);padding:24px 28px;border-radius:8px;
+    font-size:17px;color:var(--cinza-700);
+  }
+  .crisis-note strong{color:var(--cinza-900)}
+
+  /* ---- SOLUÇÃO ---- */
+  .solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pillar{
+    background:#fff;border:1px solid var(--cinza-200);border-radius:16px;padding:32px;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(11,61,145,.1);border-color:var(--azul)}
+  .pillar-icon{
+    width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+    font-size:28px;margin-bottom:20px;
+  }
+  .pillar-icon.blue{background:var(--azul-bg);color:var(--azul)}
+  .pillar-icon.green{background:#D1FAE5;color:var(--verde)}
+  .pillar-icon.orange{background:#FED7AA;color:var(--laranja-escuro)}
+  .pillar ul{list-style:none;margin-top:14px}
+  .pillar ul li{padding:6px 0;color:var(--cinza-700);font-size:15px;display:flex;gap:10px}
+  .pillar ul li::before{content:"✓";color:var(--verde);font-weight:700}
+  @media(max-width:900px){.solution-grid{grid-template-columns:1fr}}
+
+  /* ---- METODOLOGIA EUA ---- */
+  .usa{background:linear-gradient(180deg,#F8FAFF 0%,#EEF4FF 100%)}
+  .usa-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .usa-card{
+    background:#fff;border-radius:20px;padding:32px;
+    box-shadow:0 12px 40px rgba(11,61,145,.1);
+  }
+  .usa-card h4{font-size:15px;color:var(--azul);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+  .usa-stat{font-size:38px;font-weight:800;color:var(--cinza-900);margin-bottom:4px}
+  .usa-stat-label{color:var(--cinza-500);font-size:14px;margin-bottom:28px}
+  .usa-stat:last-of-type{margin-bottom:4px}
+  .flag{font-size:22px}
+  @media(max-width:800px){.usa-grid{grid-template-columns:1fr;gap:32px}}
+
+  /* ---- COMO FUNCIONA ---- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+  .step{background:#fff;border:1px solid var(--cinza-200);border-radius:16px;padding:28px;position:relative}
+  .step-num{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--azul);color:#fff;
+    display:grid;place-items:center;font-weight:800;margin-bottom:18px;
+  }
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:500px){.steps{grid-template-columns:1fr}}
+
+  /* ---- BENEFÍCIOS MUNICÍPIO ---- */
+  .benefits{background:var(--cinza-900);color:#fff}
+  .benefits h2{color:#fff}
+  .benefits .section-lead{color:#CBD5E1}
+  .ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .ben{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;padding:24px;display:flex;gap:16px;
+  }
+  .ben-icon{width:44px;height:44px;border-radius:10px;background:var(--azul-claro);display:grid;place-items:center;flex-shrink:0;font-size:20px}
+  .ben h3{color:#fff;font-size:18px}
+  .ben p{color:#CBD5E1;font-size:14px;margin-top:4px}
+  @media(max-width:800px){.ben-grid{grid-template-columns:1fr}}
+
+  /* ---- FAQ ---- */
+  .faq{background:#fff}
+  details{border:1px solid var(--cinza-200);border-radius:12px;padding:20px 24px;margin-bottom:12px;cursor:pointer;transition:border-color .2s}
+  details[open]{border-color:var(--azul)}
+  summary{font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--azul);font-size:24px;font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:14px;color:var(--cinza-700)}
+
+  /* ---- CTA FINAL ---- */
+  .cta-final{
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    color:#fff;text-align:center;padding:80px 24px;
+  }
+  .cta-final h2{color:#fff;margin-bottom:16px}
+  .cta-final p{color:#E0E7FF;font-size:18px;max-width:600px;margin:0 auto 32px}
+  .cta-final .btn-primary{background:var(--laranja);color:#fff;padding:16px 32px;font-size:17px}
+
+  /* ---- FOOTER ---- */
+  footer{background:#0A1B3A;color:#94A3B8;padding:40px 24px;font-size:14px}
+  .foot-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .foot-inner a{color:#CBD5E1}
+  .foot-inner a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">IA</div>
+      <span>IA na Escola</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#desafio">O desafio</a>
+      <a href="#solucao">Solução</a>
+      <a href="#metodologia">Metodologia</a>
+      <a href="#como">Como funciona</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="diagnostico.html" class="btn btn-primary">Falar com nosso time</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="tag"><span class="pulse"></span> BNCC Computação: obrigatória a partir de 2026</div>
+      <h1>Seu município preparado para <span>ensinar Inteligência Artificial</span> na escola pública.</h1>
+      <p class="sub">Currículo, plataforma e formação de professores para que cada criança da rede municipal aprenda IA em sala de aula — com metodologia inspirada em programas dos Estados Unidos, adaptada à realidade da escola pública brasileira e 100% alinhada à BNCC Computação.</p>
+      <div class="hero-ctas">
+        <a href="diagnostico.html" class="btn btn-primary">Diagnóstico gratuito do município →</a>
+        <a href="#solucao" class="btn btn-secondary">Conhecer a solução</a>
+      </div>
+      <div class="hero-trust">
+        <span><span class="check">✓</span> Alinhado à BNCC Computação (CNE/CEB nº 2/2025)</span>
+        <span><span class="check">✓</span> Compatível com o PDDE e recursos do FUNDEB</span>
+        <span><span class="check">✓</span> LGPD · dados protegidos</span>
+      </div>
+    </div>
+
+    <!-- visual -->
+    <div class="hero-visual">
+      <div class="screen-top"><span></span><span></span><span></span></div>
+      <div class="lesson-card">
+        <h4>Aula 3 · O que é um algoritmo?</h4>
+        <p>A turma do 5º ano aprende a criar uma receita passo a passo — e descobre que um algoritmo é exatamente isso.</p>
+        <div class="lesson-meta"><span>⏱ 40 min</span><span>🎓 5º ano</span><span>🔗 BNCC EF05CO05</span></div>
+      </div>
+      <div class="lesson-card" style="background:#D1FAE5">
+        <h4 style="color:var(--verde)">Atividade prática</h4>
+        <p>Cada aluno programa seu primeiro "mini-chatbot" que responde perguntas sobre o bairro.</p>
+        <div class="lesson-meta"><span>💻 Sem código</span><span>✅ 94% conclusão</span></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Pensamento Computacional</span>
+        <span class="chip active">Cultura Digital</span>
+        <span class="chip">Mundo Digital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTA BNCC -->
+<div class="alert-bncc">
+  <div class="alert-inner">
+    <div class="alert-icon">⚠</div>
+    <div class="alert-text">
+      <h3>A Resolução CNE/CEB nº 2/2025 torna o ensino de Computação obrigatório em 2026.</h3>
+      <p>Redes municipais que não implementarem a BNCC Computação podem ter repasses do FUNDEB reduzidos. Em 2024, só 4 estados brasileiros haviam inserido Computação no currículo.</p>
+    </div>
+    <a href="diagnostico.html" class="alert-cta">Verificar meu município</a>
+  </div>
+</div>
+
+<!-- DESAFIO -->
+<section id="desafio" class="crisis">
+  <div class="container">
+    <div class="eyebrow">O ponto de partida</div>
+    <h2>A escola pública brasileira precisa de um salto — urgente.</h2>
+    <p class="section-lead">Os indicadores mostram o tamanho do desafio. A boa notícia: Inteligência Artificial bem aplicada em sala de aula é um dos caminhos mais rápidos para reposicionar o município.</p>
+
+    <div class="stats-grid">
+      <div class="stat red">
+        <div class="num">64º</div>
+        <div class="label">Posição do Brasil em matemática no PISA 2022, entre 81 países avaliados.</div>
+        <div class="src">Fonte: OCDE / INEP, 2023</div>
+      </div>
+      <div class="stat">
+        <div class="num">27%</div>
+        <div class="label">dos alunos brasileiros alcançam o nível mínimo de proficiência em matemática — na OCDE, são 69%.</div>
+        <div class="src">Fonte: PISA 2022</div>
+      </div>
+      <div class="stat blue">
+        <div class="num">29%</div>
+        <div class="label">dos brasileiros de 15 a 64 anos são analfabetos funcionais — o mesmo patamar de 2018.</div>
+        <div class="src">Fonte: INAF 2024</div>
+      </div>
+      <div class="stat green">
+        <div class="num">4,7</div>
+        <div class="label">IDEB da rede pública nos anos finais do Ensino Fundamental (2023). A meta era 5,5.</div>
+        <div class="src">Fonte: INEP, Saeb/IDEB 2023</div>
+      </div>
+    </div>
+
+    <div class="crisis-note">
+      <strong>O que isso significa na prática:</strong> enquanto o mundo acelera com IA, boa parte das escolas públicas brasileiras ainda luta com alfabetização e matemática básica. Ensinar IA na educação básica não é concorrência com o essencial — é justamente a ferramenta que pode destravar leitura, raciocínio lógico e protagonismo dos alunos.
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="container">
+    <div class="eyebrow">A solução</div>
+    <h2>Três pilares. Um resultado.</h2>
+    <p class="section-lead">IA na Escola é um programa completo para redes municipais implementarem o ensino de Inteligência Artificial do 1º ano do Ensino Fundamental ao 9º ano — pronto para rodar no próximo ano letivo.</p>
+
+    <div class="solution-grid">
+      <div class="pillar">
+        <div class="pillar-icon blue">📚</div>
+        <h3>Currículo completo</h3>
+        <p>Trilha pedagógica ano a ano, do 1º ao 9º do Fundamental, com planos de aula prontos, materiais do aluno e guias do professor.</p>
+        <ul>
+          <li>Alinhado à BNCC Computação (3 eixos)</li>
+          <li>160+ aulas estruturadas</li>
+          <li>Projetos práticos por bimestre</li>
+          <li>Rubricas de avaliação prontas</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon green">💻</div>
+        <h3>Plataforma para alunos</h3>
+        <p>Ambiente digital seguro onde as crianças experimentam IA na prática — sem precisar saber programar. Funciona em computador, tablet e celular.</p>
+        <ul>
+          <li>Atividades interativas e gamificadas</li>
+          <li>Editor de IA "sem código" para crianças</li>
+          <li>Funciona em baixa conexão</li>
+          <li>Painel de progresso por turma e escola</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon orange">🎓</div>
+        <h3>Formação de professores</h3>
+        <p>Professor não precisa ser da área de tecnologia. A formação prepara qualquer docente da rede para aplicar as aulas com confiança.</p>
+        <ul>
+          <li>40h de formação inicial certificada</li>
+          <li>Comunidade e suporte pedagógico contínuo</li>
+          <li>Trilha de atualização trimestral</li>
+          <li>Mentoria com especialistas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGIA EUA -->
+<section id="metodologia" class="usa">
+  <div class="container">
+    <div class="usa-grid">
+      <div>
+        <div class="eyebrow"><span class="flag">🇺🇸</span> Metodologia internacional</div>
+        <h2>Nasceu em escolas americanas. Adaptado para a escola pública brasileira.</h2>
+        <p style="font-size:17px;color:var(--cinza-700);margin-bottom:20px">O programa é inspirado em metodologias já aplicadas em redes públicas dos Estados Unidos, onde o ensino de Ciência da Computação e Inteligência Artificial na educação básica tem mais de uma década de resultados comprovados.</p>
+        <p style="font-size:17px;color:var(--cinza-700);margin-bottom:20px">Ao trazer esse modelo para o Brasil, fizemos a única adaptação que importa: <strong>ajustar à realidade da escola pública brasileira</strong> — infraestrutura variável, turmas heterogêneas, BNCC Computação, integração com língua portuguesa e matemática, e português brasileiro em todo o material.</p>
+        <a href="diagnostico.html" class="btn btn-primary">Quero saber se serve para o meu município</a>
+      </div>
+      <div class="usa-card">
+        <h4>Referências internacionais</h4>
+        <div class="usa-stat">+15 anos</div>
+        <div class="usa-stat-label">de ensino de Computação na educação básica dos EUA</div>
+        <h4>Contexto brasileiro</h4>
+        <div class="usa-stat">2026</div>
+        <div class="usa-stat-label">BNCC Computação se torna obrigatória em todas as redes</div>
+        <h4>Preparação</h4>
+        <div class="usa-stat">~9 meses</div>
+        <div class="usa-stat-label">para um município implementar com segurança até o início do ano letivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="container">
+    <div class="eyebrow">Como implementar</div>
+    <h2>Da secretaria à sala de aula em 4 etapas.</h2>
+    <p class="section-lead">Um plano claro, enxuto e previsível — feito para caber no cronograma de qualquer secretaria municipal, independente do tamanho da rede.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Diagnóstico</h3>
+        <p>Mapeamos escolas, infraestrutura, nível dos professores e prioridades pedagógicas. Entregamos um plano customizado para o município.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Formação</h3>
+        <p>40h de formação dos professores antes do ano letivo começar. Presencial, online ou híbrido — como sua rede precisar.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Implementação</h3>
+        <p>Plataforma liberada, materiais impressos entregues, aulas começam. Suporte pedagógico semanal durante o primeiro semestre.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Resultados</h3>
+        <p>Painel de indicadores em tempo real para a secretaria: engajamento, progressão, escolas em risco e casos de sucesso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS MUNICÍPIO -->
+<section class="benefits">
+  <div class="container">
+    <div class="eyebrow" style="color:#93C5FD">Para o gestor público</div>
+    <h2>O que o seu município ganha.</h2>
+    <p class="section-lead">Mais do que uma plataforma. Uma entrega concreta de política educacional com impacto mensurável — e blindagem regulatória.</p>
+
+    <div class="ben-grid">
+      <div class="ben">
+        <div class="ben-icon">✅</div>
+        <div>
+          <h3>Conformidade com a BNCC Computação</h3>
+          <p>Atende integralmente à Resolução CNE/CEB nº 2/2025 e evita risco de corte de FUNDEB por não implementação.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-icon">📈</div>
+        <div>
+          <h3>Melhora mensurável do IDEB</h3>
+          <p>Pensamento computacional comprovadamente melhora leitura e matemática — as duas componentes do IDEB.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-icon">🏛️</div>
+        <div>
+          <h3>Entrega visível no mandato</h3>
+          <p>Um programa concreto, fotografável, que posiciona o município como referência em educação inovadora.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-icon">💰</div>
+        <div>
+          <h3>Compatível com fontes de financiamento</h3>
+          <p>Elegível para PDDE, emendas parlamentares, FUNDEB complementação e convênios com o MEC.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-icon">👩‍🏫</div>
+        <div>
+          <h3>Professores valorizados</h3>
+          <p>Formação certificada de 40h que conta para plano de carreira. Docente não fica para trás — ele lidera.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-icon">🔒</div>
+        <div>
+          <h3>Segurança de dados (LGPD)</h3>
+          <p>Infraestrutura em conformidade com a Lei Geral de Proteção de Dados. Dados dos alunos protegidos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container" style="max-width:860px">
+    <div class="eyebrow">Perguntas frequentes</div>
+    <h2>O que gestores geralmente perguntam.</h2>
+    <p class="section-lead">Se restar alguma dúvida, fale direto com nosso time — a gente responde em até 24h úteis.</p>
+
+    <details open>
+      <summary>Minha rede tem pouca internet e poucos computadores. Funciona assim mesmo?</summary>
+      <p>Sim. A plataforma roda em celular, tablet e computadores antigos, e tem modo offline para escolas com conexão instável. Parte do currículo é "desplugada" — funciona só com papel, lápis e atividades em grupo.</p>
+    </details>
+    <details>
+      <summary>Os professores precisam saber programação?</summary>
+      <p>Não. A formação de 40h foi desenhada exatamente para professores sem background em tecnologia. Professor de Português, Matemática, História — todos conseguem aplicar. O material do aluno é "sem código", usando blocos e interações visuais.</p>
+    </details>
+    <details>
+      <summary>Como ficam a privacidade e a segurança dos alunos?</summary>
+      <p>100% em conformidade com a LGPD. Dados dos alunos são pseudonimizados, armazenados em nuvem nacional, e a secretaria tem controle total sobre quem acessa o quê. Nenhum dado é vendido ou usado para treinar modelos comerciais.</p>
+    </details>
+    <details>
+      <summary>Dá para usar recursos do FUNDEB, PDDE ou emendas para contratar?</summary>
+      <p>Sim. O programa se enquadra como material didático e formação continuada — duas rubricas elegíveis. Nossa equipe jurídica ajuda a secretaria a montar o processo licitatório ou o termo de adesão.</p>
+    </details>
+    <details>
+      <summary>Em quanto tempo conseguimos começar?</summary>
+      <p>De 45 a 90 dias entre a assinatura e a primeira aula. Para implementação com segurança no ano letivo inteiro, recomendamos começar a formação dos professores no semestre anterior.</p>
+    </details>
+    <details>
+      <summary>Qual o custo por aluno?</summary>
+      <p>Varia de acordo com o tamanho da rede, modelo de implementação e fonte de financiamento. Municípios pequenos (até 5 mil alunos) costumam ter custo por aluno menor que R$ 1/dia letivo. Nossa equipe faz uma proposta customizada após o diagnóstico — que é gratuito.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Coloque seu município à frente da obrigatoriedade de 2026.</h2>
+    <p>Preencha o diagnóstico rápido (menos de 2 minutos) e agende uma conversa gratuita com nosso time. Você recebe um plano personalizado para a sua rede.</p>
+    <a href="diagnostico.html" class="btn btn-primary">Começar diagnóstico gratuito →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div style="color:#fff;font-weight:800;margin-bottom:6px">IA na Escola</div>
+      <div>Inteligência Artificial para a educação pública brasileira.</div>
+    </div>
+    <div>
+      <a href="diagnostico.html">Falar com nosso time</a> &nbsp;·&nbsp;
+      <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+      <a href="#">Política de Privacidade</a>
+    </div>
+    <div>© 2026 IA na Escola · LGPD · Todos os direitos reservados</div>
+  </div>
+</footer>
+
+</body>
+</html>
